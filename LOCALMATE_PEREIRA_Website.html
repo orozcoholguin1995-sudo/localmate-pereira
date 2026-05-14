@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Mate Pereira — Your Bilingual Local Friend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   CSS VARIABLES & RESET
+═══════════════════════════════════════════ */
+:root {
+  --bg:       #0D1B2A;
+  --bg2:      #111F30;
+  --blue:     #1A3A5C;
+  --teal:     #007B7F;
+  --teal2:    #00A3A8;
+  --light:    #A0B8D0;
+  --lighter:  #D0E4F0;
+  --muted:    #4A6070;
+  --white:    #F0F6FC;
+  --gold:     #FCD116;
+  --card:     #0F2235;
+  --border:   rgba(0,123,127,0.2);
+  --radius:   16px;
+  --shadow:   0 20px 60px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--lighter);
+  font-family:'DM Sans',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════ */
+.display{font-family:'Playfair Display',serif;font-weight:900;line-height:0.95;letter-spacing:-0.02em;}
+.serif{font-family:'Playfair Display',serif;}
+h1,h2,h3{font-family:'Playfair Display',serif;}
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════ */
+.container{max-width:1140px;margin:0 auto;padding:0 24px;}
+.teal{color:var(--teal2);}
+.gold{color:var(--gold);}
+.muted{color:var(--muted);}
+.tag{
+  display:inline-block;
+  padding:6px 16px;
+  border:1px solid var(--border);
+  border-radius:40px;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--teal2);
+  background:rgba(0,123,127,0.08);
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 32px;border-radius:50px;
+  font-size:14px;font-weight:600;letter-spacing:0.05em;
+  cursor:pointer;transition:all 0.3s ease;border:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--teal),#005f63);
+  color:#E0F4F4;
+  box-shadow:0 8px 32px rgba(0,123,127,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(0,123,127,0.5);}
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--light);
+}
+.btn-outline:hover{border-color:var(--teal2);color:var(--teal2);background:rgba(0,123,127,0.08);}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-left.visible{opacity:1;transform:none;}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-right.visible{opacity:1;transform:none;}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:20px 0;
+  transition:all 0.4s ease;
+}
+nav.scrolled{
+  background:rgba(13,27,42,0.95);
+  backdrop-filter:blur(20px);
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1140px;margin:0 auto;padding:0 24px;
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-weight:700;font-size:18px;
+  color:var(--white);letter-spacing:0.02em;
+}
+.nav-logo span{color:var(--teal2);}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-links a{
+  font-size:13px;font-weight:500;letter-spacing:0.05em;
+  color:var(--light);transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--teal2);}
+.lang-toggle{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border);
+  border-radius:40px;padding:4px;
+  font-size:12px;font-weight:600;letter-spacing:0.1em;
+}
+.lang-btn{
+  padding:5px 12px;border-radius:30px;cursor:pointer;
+  transition:all 0.2s;color:var(--muted);
+}
+.lang-btn.active{background:var(--teal);color:white;}
+.nav-cta{margin-left:8px;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:24px;height:2px;background:var(--light);border-radius:2px;transition:all 0.3s;}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding-top:80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 70% at 60% 40%,rgba(26,58,92,0.5) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 80%,rgba(0,123,127,0.15) 0%,transparent 60%),
+    var(--bg);
+}
+/* Animated particles */
+.particles{position:absolute;inset:0;overflow:hidden;}
+.particle{
+  position:absolute;border-radius:50%;
+  background:var(--teal);opacity:0.15;
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(0deg);}
+  100%{transform:translateY(-100px) rotate(360deg);}
+}
+/* Geometric accent */
+.hero-geo{
+  position:absolute;right:-100px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;
+  border:1px solid rgba(0,123,127,0.1);
+  border-radius:50%;
+  animation:spin 40s linear infinite;
+}
+.hero-geo::before{
+  content:'';position:absolute;inset:40px;
+  border:1px solid rgba(0,123,127,0.08);
+  border-radius:50%;
+}
+.hero-geo::after{
+  content:'';position:absolute;inset:100px;
+  border:1px solid rgba(0,123,127,0.06);
+  border-radius:50%;
+}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg);}}
+
+.hero-content{position:relative;z-index:2;max-width:700px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 20px;
+  background:rgba(0,123,127,0.12);
+  border:1px solid rgba(0,123,127,0.3);
+  border-radius:40px;
+  font-size:12px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--teal2);margin-bottom:32px;
+  animation:fadeDown 1s ease 0.2s both;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:none;}}
+.hero-title{
+  font-size:clamp(52px,7vw,88px);
+  color:var(--white);
+  margin-bottom:24px;
+  animation:fadeUp 1s ease 0.4s both;
+}
+.hero-title em{color:var(--teal2);font-style:italic;}
+.hero-title .dim{color:var(--light);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:none;}}
+.hero-sub{
+  font-size:18px;font-weight:300;color:var(--light);
+  max-width:540px;margin-bottom:40px;line-height:1.7;
+  animation:fadeUp 1s ease 0.6s both;
+}
+.hero-sub span{color:var(--muted);font-size:15px;display:block;margin-top:6px;}
+.hero-actions{
+  display:flex;gap:16px;flex-wrap:wrap;
+  animation:fadeUp 1s ease 0.8s both;
+}
+.hero-trust{
+  display:flex;align-items:center;gap:20px;
+  margin-top:48px;padding-top:32px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  animation:fadeUp 1s ease 1s both;
+}
+.trust-item{text-align:center;}
+.trust-num{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;color:var(--teal2);line-height:1;
+}
+.trust-label{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:3px;}
+
+/* ═══════════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════════ */
+section{padding:100px 0;}
+.section-label{
+  font-size:11px;font-weight:600;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--teal2);margin-bottom:16px;display:block;
+}
+.section-title{
+  font-size:clamp(36px,4vw,52px);
+  color:var(--white);margin-bottom:16px;line-height:1.1;
+}
+.section-sub{
+  font-size:17px;font-weight:300;color:var(--light);
+  max-width:540px;line-height:1.7;
+}
+.section-header{margin-bottom:64px;}
+.section-header.center{text-align:center;}
+.section-header.center .section-sub{margin:0 auto;}
+
+/* ═══════════════════════════════════════════
+   PROBLEM SECTION
+═══════════════════════════════════════════ */
+#problem{background:var(--bg2);}
+.problem-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.problem-card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:var(--radius);
+  padding:36px 28px;
+  transition:all 0.3s ease;
+  position:relative;overflow:hidden;
+}
+.problem-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.problem-card:hover{transform:translateY(-6px);border-color:var(--border);}
+.problem-card:hover::before{opacity:1;}
+.problem-icon{
+  font-size:36px;margin-bottom:20px;display:block;
+}
+.problem-card h3{
+  font-size:20px;color:var(--white);margin-bottom:12px;
+}
+.problem-card p{font-size:15px;color:var(--muted);line-height:1.6;}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+#services{position:relative;}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px;
+}
+.service-card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:var(--radius);
+  padding:40px 32px;
+  transition:all 0.4s ease;
+  cursor:default;
+  position:relative;overflow:hidden;
+}
+.service-card::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,123,127,0.06),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.service-card:hover{transform:translateY(-8px);border-color:rgba(0,123,127,0.3);box-shadow:0 32px 80px rgba(0,0,0,0.4);}
+.service-card:hover::after{opacity:1;}
+.service-icon-wrap{
+  width:64px;height:64px;border-radius:16px;
+  background:rgba(0,123,127,0.12);border:1px solid rgba(0,123,127,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin-bottom:24px;
+  transition:all 0.3s;
+}
+.service-card:hover .service-icon-wrap{background:rgba(0,123,127,0.25);transform:scale(1.1);}
+.service-card h3{font-size:22px;color:var(--white);margin-bottom:12px;}
+.service-card p{font-size:15px;color:var(--muted);line-height:1.7;}
+.service-note{
+  text-align:center;
+  font-size:14px;color:var(--muted);
+  padding:20px;
+  border:1px dashed rgba(255,255,255,0.06);
+  border-radius:12px;
+  font-style:italic;
+}
+.service-note span{color:var(--teal2);}
+
+/* ═══════════════════════════════════════════
+   HOW IT WORKS
+═══════════════════════════════════════════ */
+#how{background:var(--bg2);}
+.steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;position:relative;
+}
+.steps::before{
+  content:'';
+  position:absolute;top:40px;left:12.5%;right:12.5%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--teal),var(--teal),transparent);
+  opacity:0.3;
+}
+.step{
+  text-align:center;padding:0 20px;position:relative;
+}
+.step-num{
+  width:80px;height:80px;border-radius:50%;
+  background:var(--card);
+  border:2px solid rgba(0,123,127,0.3);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;font-size:28px;
+  position:relative;z-index:2;
+  transition:all 0.3s;
+}
+.step:hover .step-num{
+  border-color:var(--teal2);
+  background:rgba(0,123,127,0.15);
+  transform:scale(1.1);
+}
+.step h4{font-size:17px;color:var(--white);margin-bottom:8px;}
+.step p{font-size:14px;color:var(--muted);line-height:1.5;}
+.step-order{
+  position:absolute;top:-8px;right:-8px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--teal);
+  font-size:11px;font-weight:700;color:white;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ═══════════════════════════════════════════
+   PRICING
+═══════════════════════════════════════════ */
+#pricing{}
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  margin-bottom:32px;
+}
+.price-card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:var(--radius);
+  padding:40px 32px;
+  text-align:center;
+  transition:all 0.3s ease;
+  position:relative;
+}
+.price-card.featured{
+  background:linear-gradient(160deg,#0F2A40,#1A3A5C);
+  border-color:rgba(0,123,127,0.4);
+  transform:scale(1.04);
+  box-shadow:0 32px 80px rgba(0,0,0,0.5);
+}
+.popular-tag{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--teal);
+  color:white;font-size:11px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:5px 18px;border-radius:40px;
+  white-space:nowrap;
+}
+.price-name{
+  font-size:13px;font-weight:600;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--teal2);margin-bottom:16px;
+}
+.price-amount{
+  font-family:'Playfair Display',serif;
+  font-size:56px;font-weight:900;
+  color:var(--white);line-height:1;margin-bottom:4px;
+}
+.price-amount sup{font-size:24px;vertical-align:super;}
+.price-period{font-size:13px;color:var(--muted);margin-bottom:32px;}
+.price-features{
+  list-style:none;margin-bottom:32px;text-align:left;
+}
+.price-features li{
+  font-size:14px;color:var(--light);padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  display:flex;align-items:center;gap:10px;
+}
+.price-features li::before{content:'✓';color:var(--teal2);font-weight:700;}
+.price-card:hover{transform:translateY(-6px);}
+.price-card.featured:hover{transform:scale(1.04) translateY(-6px);}
+.pricing-note{
+  text-align:center;font-size:14px;color:var(--muted);
+}
+.pricing-note a{color:var(--teal2);}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════════ */
+#reviews{background:var(--bg2);}
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.review-card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:var(--radius);
+  padding:32px;
+  transition:all 0.3s;
+}
+.review-card:hover{transform:translateY(-4px);border-color:var(--border);}
+.review-stars{color:var(--gold);font-size:16px;margin-bottom:16px;letter-spacing:2px;}
+.review-text{
+  font-size:15px;color:var(--light);line-height:1.7;
+  margin-bottom:24px;font-style:italic;
+  font-family:'Playfair Display',serif;
+}
+.review-author{display:flex;align-items:center;gap:12px;}
+.review-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.review-name{font-size:14px;font-weight:600;color:var(--white);}
+.review-meta{font-size:12px;color:var(--muted);}
+.review-platform{
+  margin-left:auto;font-size:11px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.1em;
+}
+
+/* ═══════════════════════════════════════════
+   COVERAGE
+═══════════════════════════════════════════ */
+#coverage{}
+.coverage-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.coverage-locations{margin-top:32px;}
+.location-item{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  transition:all 0.2s;
+}
+.location-item:hover{padding-left:8px;}
+.location-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--teal2);flex-shrink:0;
+  box-shadow:0 0 10px rgba(0,163,168,0.5);
+}
+.location-dot.primary{
+  width:14px;height:14px;
+  background:var(--gold);
+  box-shadow:0 0 14px rgba(252,209,22,0.4);
+}
+.location-name{font-size:16px;color:var(--white);font-weight:500;}
+.location-tag{font-size:12px;color:var(--muted);}
+
+/* SVG Map */
+.map-visual{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:40px;
+  overflow:hidden;
+}
+.map-visual::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(0,123,127,0.08) 0%,transparent 70%);
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+#contact{
+  background:linear-gradient(160deg,#0A1F35,var(--blue));
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(0,123,127,0.15) 0%,transparent 70%);
+}
+.contact-inner{position:relative;z-index:2;text-align:center;}
+.contact-title{
+  font-size:clamp(40px,5vw,64px);
+  color:var(--white);margin-bottom:16px;
+}
+.contact-sub{
+  font-size:18px;color:var(--light);
+  max-width:480px;margin:0 auto 48px;line-height:1.7;
+}
+.contact-methods{
+  display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:40px;
+}
+.contact-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 32px;border-radius:50px;
+  font-size:15px;font-weight:600;
+  transition:all 0.3s;cursor:pointer;
+}
+.wa-btn{
+  background:#25D366;color:white;
+  box-shadow:0 8px 32px rgba(37,211,102,0.3);
+}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(37,211,102,0.4);}
+.ig-btn{
+  background:linear-gradient(135deg,#E1306C,#833AB4);
+  color:white;box-shadow:0 8px 32px rgba(225,48,108,0.3);
+}
+.ig-btn:hover{transform:translateY(-2px);}
+.em-btn{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  color:var(--white);
+}
+.em-btn:hover{background:rgba(255,255,255,0.14);transform:translateY(-2px);}
+.contact-phone{
+  font-size:28px;font-family:'Playfair Display',serif;
+  color:var(--white);margin-bottom:32px;letter-spacing:0.05em;
+}
+.trust-badges{
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.trust-badge{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 20px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:40px;
+  font-size:12px;font-weight:500;color:var(--light);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  background:#080F18;
+  padding:48px 0 24px;
+  border-top:1px solid rgba(255,255,255,0.04);
+}
+.footer-inner{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:32px;margin-bottom:40px;
+}
+.footer-brand .nav-logo{display:block;margin-bottom:8px;}
+.footer-brand p{font-size:14px;color:var(--muted);max-width:260px;line-height:1.6;}
+.footer-links h5{
+  font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--teal2);margin-bottom:16px;
+}
+.footer-links ul{list-style:none;}
+.footer-links li{margin-bottom:8px;}
+.footer-links a{font-size:14px;color:var(--muted);transition:color 0.2s;}
+.footer-links a:hover{color:var(--teal2);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;border-top:1px solid rgba(255,255,255,0.04);
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{font-size:13px;color:var(--muted);}
+.footer-socials{display:flex;gap:12px;}
+.social-icon{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all 0.2s;cursor:pointer;
+}
+.social-icon:hover{background:rgba(0,123,127,0.2);border-color:var(--teal2);}
+
+/* ═══════════════════════════════════════════
+   WHATSAPP FLOAT
+═══════════════════════════════════════════ */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  width:60px;height:60px;border-radius:50%;
+  background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  box-shadow:0 8px 32px rgba(37,211,102,0.4);
+  cursor:pointer;
+  transition:all 0.3s;
+  animation:pulse 3s ease infinite;
+}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 16px 48px rgba(37,211,102,0.5);}
+@keyframes pulse{
+  0%,100%{box-shadow:0 8px 32px rgba(37,211,102,0.4);}
+  50%{box-shadow:0 8px 48px rgba(37,211,102,0.7);}
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE NAV MENU
+═══════════════════════════════════════════ */
+.mobile-menu{
+  display:none;
+  position:fixed;inset:0;z-index:998;
+  background:rgba(8,15,24,0.98);
+  backdrop-filter:blur(20px);
+  flex-direction:column;
+  align-items:center;justify-content:center;gap:32px;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;
+  color:var(--white);letter-spacing:0.02em;
+  transition:color 0.2s;
+}
+.mobile-menu a:hover{color:var(--teal2);}
+.menu-close{
+  position:absolute;top:24px;right:24px;
+  font-size:28px;cursor:pointer;color:var(--muted);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .problem-grid,.services-grid,.pricing-grid,.reviews-grid{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr 1fr;gap:40px;}
+  .steps::before{display:none;}
+  .coverage-inner{grid-template-columns:1fr;}
+  .footer-inner{flex-direction:column;}
+  .price-card.featured{transform:scale(1);}
+  .price-card.featured:hover{transform:translateY(-6px);}
+  .hero-trust{flex-wrap:wrap;gap:24px;}
+  .contact-methods{flex-direction:column;align-items:center;}
+}
+@media(max-width:600px){
+  section{padding:70px 0;}
+  .steps{grid-template-columns:1fr;}
+  .hero-actions{flex-direction:column;}
+  .hero-actions .btn{justify-content:center;}
+  .wa-float{width:52px;height:52px;font-size:24px;bottom:20px;right:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Local<span>Mate</span> Pereira</a>
+    <div class="nav-links">
+      <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+      <a href="#how" data-en="How It Works" data-es="Cómo Funciona">How It Works</a>
+      <a href="#pricing" data-en="Pricing" data-es="Precios">Pricing</a>
+      <a href="#reviews" data-en="Reviews" data-es="Reseñas">Reviews</a>
+      <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="lang-toggle">
+        <div class="lang-btn active" onclick="setLang('en')">EN</div>
+        <div class="lang-btn" onclick="setLang('es')">ES</div>
+      </div>
+      <a href="https://wa.me/573232347113?text=Hi!%20I%20found%20you%20through%20your%20website%20and%20I%27d%20like%20to%20book%20a%20Local%20Mate%20in%20Pereira.%20My%20travel%20dates%20are..." 
+         class="btn btn-primary nav-cta" target="_blank">
+        <span data-en="Book Your Mate" data-es="Reserva tu Mate">Book Your Mate</span>
+      </a>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="menu-close" onclick="toggleMenu()">✕</span>
+  <a href="#services" onclick="toggleMenu()" data-en="Services" data-es="Servicios">Services</a>
+  <a href="#how" onclick="toggleMenu()" data-en="How It Works" data-es="Cómo Funciona">How It Works</a>
+  <a href="#pricing" onclick="toggleMenu()" data-en="Pricing" data-es="Precios">Pricing</a>
+  <a href="#reviews" onclick="toggleMenu()" data-en="Reviews" data-es="Reseñas">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()" data-en="Contact" data-es="Contacto">Contact</a>
+  <a href="https://wa.me/573232347113" class="btn btn-primary" target="_blank" onclick="toggleMenu()">
+    <span data-en="Book Your Mate" data-es="Reserva tu Mate">Book Your Mate</span>
+  </a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-geo"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        🇨🇴 &nbsp;
+        <span data-en="Bilingual · Premium · 1-on-1 · Pereira" data-es="Bilingüe · Premium · 1 a 1 · Pereira">Bilingual · Premium · 1-on-1 · Pereira</span>
+      </div>
+      <h1 class="hero-title display">
+        <span data-en="Not a" data-es="No un">Not a</span><br>
+        <em data-en="guide." data-es="guía.">guide.</em><br>
+        <span class="dim" data-en="A friend." data-es="Un amigo.">A friend.</span>
+      </h1>
+      <p class="hero-sub">
+        <span data-en="Your personal bilingual local in Pereira & the Eje Cafetero. Business meetings, city walks, legal errands — always by your side." data-es="Tu acompañante local bilingüe en Pereira y el Eje Cafetero. Reuniones, recorridos, trámites — siempre a tu lado.">Your personal bilingual local in Pereira & the Eje Cafetero. Business meetings, city walks, legal errands — always by your side.</span>
+        <span data-en="Colombia, safely. From the inside." data-es="Colombia, con seguridad. Desde adentro.">Colombia, safely. From the inside.</span>
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/573232347113?text=Hi!%20I%20found%20you%20through%20your%20website%20and%20I%27d%20like%20to%20book%20a%20Local%20Mate.%20My%20travel%20dates%20are..." 
+           class="btn btn-primary" target="_blank">
+          💬 <span data-en="Book Your Mate" data-es="Reserva tu Mate">Book Your Mate</span>
+        </a>
+        <a href="#how" class="btn btn-outline">
+          <span data-en="See How It Works" data-es="Cómo Funciona">See How It Works</span> →
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <div class="trust-num">1:1</div>
+          <div class="trust-label" data-en="Private always" data-es="Siempre privado">Private always</div>
+        </div>
+        <div style="width:1px;height:40px;background:rgba(255,255,255,0.08);"></div>
+        <div class="trust-item">
+          <div class="trust-num">EN/ES</div>
+          <div class="trust-label" data-en="100% bilingual" data-es="100% bilingüe">100% bilingual</div>
+        </div>
+        <div style="width:1px;height:40px;background:rgba(255,255,255,0.08);"></div>
+        <div class="trust-item">
+          <div class="trust-num">24h</div>
+          <div class="trust-label" data-en="WhatsApp reply" data-es="Respuesta WhatsApp">WhatsApp reply</div>
+        </div>
+        <div style="width:1px;height:40px;background:rgba(255,255,255,0.08);"></div>
+        <div class="trust-item">
+          <div class="trust-num">⭐5.0</div>
+          <div class="trust-label" data-en="Rated service" data-es="Servicio calificado">Rated service</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROBLEM ═══ -->
+<section id="problem">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label" data-en="Why You Need a Mate" data-es="Por qué necesitas un Mate">Why You Need a Mate</span>
+      <h2 class="section-title" data-en="Exploring alone is fine.<br>Having a local is better." data-es="Explorar solo está bien.<br>Tener un local es mejor.">Exploring alone is fine.<br>Having a local is better.</h2>
+      <p class="section-sub" data-en="Every traveler faces the same challenge: a new city, a language barrier, and no one who truly knows the place." data-es="Todo viajero enfrenta el mismo desafío: una ciudad nueva, una barrera de idioma y nadie que conozca el lugar de verdad.">Every traveler faces the same challenge: a new city, a language barrier, and no one who truly knows the place.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal" style="transition-delay:0.1s">
+        <span class="problem-icon">🗺️</span>
+        <h3 data-en="Missing the real city" data-es="Perderse la ciudad real">Missing the real city</h3>
+        <p data-en="Tourist guides show you the postcard version. Your Mate shows you where locals actually eat, drink, and live." data-es="Los guías turísticos te muestran la versión de postal. Tu Mate te lleva a donde los locales realmente comen, beben y viven.">Tourist guides show you the postcard version. Your Mate shows you where locals actually eat, drink, and live.</p>
+      </div>
+      <div class="problem-card reveal" style="transition-delay:0.2s">
+        <span class="problem-icon">🗣️</span>
+        <h3 data-en="Language barriers" data-es="Barreras del idioma">Language barriers</h3>
+        <p data-en="Negotiating, filling out forms, or explaining yourself in a foreign language is stressful. We bridge that gap — fluently." data-es="Negociar, llenar formularios o explicarte en un idioma extranjero es estresante. Nosotros cerramos esa brecha, con fluidez.">Negotiating, filling out forms, or explaining yourself in a foreign language is stressful. We bridge that gap — fluently.</p>
+      </div>
+      <div class="problem-card reveal" style="transition-delay:0.3s">
+        <span class="problem-icon">🛡️</span>
+        <h3 data-en="Feeling unsafe alone" data-es="Inseguridad al explorar solo">Feeling unsafe alone</h3>
+        <p data-en="A trusted local by your side changes everything. You move with confidence, avoid the wrong places, and focus on the experience." data-es="Un local de confianza a tu lado lo cambia todo. Te mueves con seguridad, evitas los lugares equivocados y te enfocas en la experiencia.">A trusted local by your side changes everything. You move with confidence, avoid the wrong places, and focus on the experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-en="What Your Mate Does" data-es="Lo que hace tu Mate">What Your Mate Does</span>
+      <h2 class="section-title" data-en="One companion.<br>Every situation." data-es="Un acompañante.<br>Para cada situación.">One companion.<br>Every situation.</h2>
+      <p class="section-sub" data-en="From boardrooms to back alleys — your Mate adapts to whatever your day in Pereira looks like." data-es="De salas de juntas a calles locales — tu Mate se adapta a lo que sea que tu día en Pereira requiera.">From boardrooms to back alleys — your Mate adapts to whatever your day in Pereira looks like.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-icon-wrap">🤝</div>
+        <h3 data-en="Business & Meetings" data-es="Negocios y Reuniones">Business & Meetings</h3>
+        <p data-en="Your interpreter and cultural bridge in every negotiation. We help you communicate clearly, build trust, and close deals with local partners." data-es="Tu intérprete y puente cultural en cada negociación. Te ayudamos a comunicarte con claridad, generar confianza y cerrar tratos con socios locales.">Your interpreter and cultural bridge in every negotiation. We help you communicate clearly, build trust, and close deals with local partners.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-icon-wrap">🏙️</div>
+        <h3 data-en="City Experience" data-es="Experiencia Urbana">City Experience</h3>
+        <p data-en="The real Pereira. Hidden gems, local food, authentic neighborhoods — no tourist traps, no group buses. Just you and your Mate, at your pace." data-es="La Pereira real. Joyas escondidas, gastronomía local, barrios auténticos — sin trampas turísticas, sin buses grupales. Solo tú y tu Mate, a tu ritmo.">The real Pereira. Hidden gems, local food, authentic neighborhoods — no tourist traps, no group buses. Just you and your Mate, at your pace.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-icon-wrap">📋</div>
+        <h3 data-en="Errands & Formalities" data-es="Trámites y Gestiones">Errands & Formalities</h3>
+        <p data-en="Banks, notaries, government offices, immigration procedures. We handle every step together — so nothing gets lost in translation." data-es="Bancos, notarías, entidades gubernamentales, trámites migratorios. Manejamos cada paso juntos, para que nada se pierda en la traducción.">Banks, notaries, government offices, immigration procedures. We handle every step together — so nothing gets lost in translation.</p>
+      </div>
+    </div>
+    <div class="service-note reveal">
+      <span data-en="Always " data-es="Siempre ">Always </span>
+      <span class="teal" data-en="1-on-1" data-es="1 a 1">1-on-1</span>
+      <span data-en=". Maximum 4 people. " data-es=". Máximo 4 personas. ">. Maximum 4 people. </span>
+      <span class="teal" data-en="Never a group tour." data-es="Nunca un tour grupal.">Never a group tour.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label" data-en="The Process" data-es="El Proceso">The Process</span>
+      <h2 class="section-title" data-en="Simple. Human. Real." data-es="Simple. Humano. Real.">Simple. Human. Real.</h2>
+      <p class="section-sub" data-en="Four steps between you and the best experience of your trip." data-es="Cuatro pasos entre tú y la mejor experiencia de tu viaje.">Four steps between you and the best experience of your trip.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" style="transition-delay:0.1s">
+        <div class="step-num">
+          📱
+          <span class="step-order">1</span>
+        </div>
+        <h4 data-en="Contact on WhatsApp" data-es="Contáctanos por WhatsApp">Contact on WhatsApp</h4>
+        <p data-en="Message us directly. We respond within 24 hours, always in English." data-es="Escríbenos directo. Respondemos en menos de 24 horas, siempre en inglés.">Message us directly. We respond within 24 hours, always in English.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.2s">
+        <div class="step-num">
+          🗓️
+          <span class="step-order">2</span>
+        </div>
+        <h4 data-en="Share your plans & dates" data-es="Comparte tus planes y fechas">Share your plans & dates</h4>
+        <p data-en="Tell us what you need: business, exploration, errands or all three." data-es="Cuéntanos qué necesitas: negocios, exploración, trámites o todo.">Tell us what you need: business, exploration, errands or all three.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.3s">
+        <div class="step-num">
+          ✅
+          <span class="step-order">3</span>
+        </div>
+        <h4 data-en="We confirm your Mate" data-es="Confirmamos tu Mate">We confirm your Mate</h4>
+        <p data-en="We match you with the right bilingual companion for your specific needs." data-es="Te emparejamos con el acompañante bilingüe adecuado para tus necesidades.">We match you with the right bilingual companion for your specific needs.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:0.4s">
+        <div class="step-num">
+          🚀
+          <span class="step-order">4</span>
+        </div>
+        <h4 data-en="Experience Pereira like a local" data-es="Vive Pereira como local">Experience Pereira like a local</h4>
+        <p data-en="Your Mate meets you at your hotel. From there, the city is yours." data-es="Tu Mate te recoge en tu hotel. Desde ahí, la ciudad es tuya.">Your Mate meets you at your hotel. From there, the city is yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label" data-en="Transparent Pricing" data-es="Precios Transparentes">Transparent Pricing</span>
+      <h2 class="section-title" data-en="No surprises.<br>No hidden fees." data-es="Sin sorpresas.<br>Sin costos ocultos.">No surprises.<br>No hidden fees.</h2>
+      <p class="section-sub" data-en="Invest in a real experience. Every dollar goes toward a memory you'll keep forever." data-es="Invierte en una experiencia real. Cada dólar se convierte en un recuerdo que guardarás para siempre.">Invest in a real experience. Every dollar goes toward a memory you'll keep forever.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal" style="transition-delay:0.1s">
+        <div class="price-name" data-en="Hourly" data-es="Por Hora">Hourly</div>
+        <div class="price-amount"><sup>$</sup>45</div>
+        <div class="price-period" data-en="per hour · min. 3 hours" data-es="por hora · mín. 3 horas">per hour · min. 3 hours</div>
+        <ul class="price-features">
+          <li data-en="Flexible schedule" data-es="Horario flexible">Flexible schedule</li>
+          <li data-en="Bilingual companion" data-es="Acompañante bilingüe">Bilingual companion</li>
+          <li data-en="Any service type" data-es="Cualquier tipo de servicio">Any service type</li>
+          <li data-en="WhatsApp coordination" data-es="Coordinación por WhatsApp">WhatsApp coordination</li>
+        </ul>
+        <a href="https://wa.me/573232347113?text=Hi!%20I%27d%20like%20to%20book%20an%20hourly%20Mate%20in%20Pereira." 
+           class="btn btn-outline" style="width:100%;justify-content:center;" target="_blank">
+          <span data-en="Book Hourly" data-es="Reservar por Hora">Book Hourly</span>
+        </a>
+      </div>
+      <div class="price-card featured reveal" style="transition-delay:0.2s">
+        <span class="popular-tag" data-en="Most Popular" data-es="Más Popular">Most Popular</span>
+        <div class="price-name" data-en="Half Day" data-es="Medio Día">Half Day</div>
+        <div class="price-amount"><sup>$</sup>160</div>
+        <div class="price-period" data-en="4 hours · best value" data-es="4 horas · mejor valor">4 hours · best value</div>
+        <ul class="price-features">
+          <li data-en="4 hours of exclusive service" data-es="4 horas de servicio exclusivo">4 hours of exclusive service</li>
+          <li data-en="Custom itinerary design" data-es="Diseño de itinerario personalizado">Custom itinerary design</li>
+          <li data-en="Restaurant reservations included" data-es="Reservas en restaurantes incluidas">Restaurant reservations included</li>
+          <li data-en="Transportation coordination" data-es="Coordinación de transporte">Transportation coordination</li>
+          <li data-en="Priority WhatsApp support" data-es="Soporte prioritario WhatsApp">Priority WhatsApp support</li>
+        </ul>
+        <a href="https://wa.me/573232347113?text=Hi!%20I%27d%20like%20to%20book%20a%20Half%20Day%20Mate%20package%20in%20Pereira." 
+           class="btn btn-primary" style="width:100%;justify-content:center;" target="_blank">
+          <span data-en="Book Half Day" data-es="Reservar Medio Día">Book Half Day</span>
+        </a>
+      </div>
+      <div class="price-card reveal" style="transition-delay:0.3s">
+        <div class="price-name" data-en="Full Day" data-es="Día Completo">Full Day</div>
+        <div class="price-amount"><sup>$</sup>280</div>
+        <div class="price-period" data-en="8 hours · maximum experience" data-es="8 horas · experiencia máxima">8 hours · maximum experience</div>
+        <ul class="price-features">
+          <li data-en="8 hours of exclusive service" data-es="8 horas de servicio exclusivo">8 hours of exclusive service</li>
+          <li data-en="All service types included" data-es="Todos los tipos de servicio incluidos">All service types included</li>
+          <li data-en="Eje Cafetero day trips" data-es="Excursiones al Eje Cafetero">Eje Cafetero day trips</li>
+          <li data-en="Lunch at a local spot" data-es="Almuerzo en lugar local">Lunch at a local spot</li>
+          <li data-en="24h pre-trip planning" data-es="Planificación 24h antes del viaje">24h pre-trip planning</li>
+        </ul>
+        <a href="https://wa.me/573232347113?text=Hi!%20I%27d%20like%20to%20book%20a%20Full%20Day%20Mate%20in%20Pereira." 
+           class="btn btn-outline" style="width:100%;justify-content:center;" target="_blank">
+          <span data-en="Book Full Day" data-es="Reservar Día Completo">Book Full Day</span>
+        </a>
+      </div>
+    </div>
+    <p class="pricing-note reveal">
+      <span data-en="Corporate rates & group pricing available on request · " data-es="Tarifas corporativas y grupales disponibles bajo consulta · ">Corporate rates & group pricing available on request · </span>
+      <a href="https://wa.me/573232347113" target="_blank" data-en="Ask us on WhatsApp →" data-es="Pregúntanos por WhatsApp →">Ask us on WhatsApp →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-header center reveal">
+      <span class="section-label" data-en="Real Experiences" data-es="Experiencias Reales">Real Experiences</span>
+      <h2 class="section-title" data-en="What travelers say" data-es="Lo que dicen los viajeros">What travelers say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal" style="transition-delay:0.1s">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"I was nervous about navigating Pereira alone. My Mate met me at the airport, handled everything — from SIM card to restaurant bookings — and made me feel like I'd lived there for years. Absolutely irreplaceable."</p>
+        <div class="review-author">
+          <div class="review-avatar">🇺🇸</div>
+          <div>
+            <div class="review-name">James R.</div>
+            <div class="review-meta">New York, USA · Solo traveler</div>
+          </div>
+          <div class="review-platform">Google ★</div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.2s">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"We had a critical business meeting in Pereira. Our Mate was not just a translator — he understood the cultural nuances, helped us navigate the negotiation, and we closed the deal. Worth every penny and more."</p>
+        <div class="review-author">
+          <div class="review-avatar">🇬🇧</div>
+          <div>
+            <div class="review-name">Sophie T.</div>
+            <div class="review-meta">London, UK · Corporate travel</div>
+          </div>
+          <div class="review-platform">Airbnb ★</div>
+        </div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:0.3s">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"We needed help with some immigration paperwork and a notary visit. Our Mate handled it all, explained every step, and still had time to show us a hidden local restaurant for lunch. This is what travel should feel like."</p>
+        <div class="review-author">
+          <div class="review-avatar">🇩🇪</div>
+          <div>
+            <div class="review-name">Marco & Lisa K.</div>
+            <div class="review-meta">Berlin, Germany · Couple</div>
+          </div>
+          <div class="review-platform">Google ★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COVERAGE ═══ -->
+<section id="coverage">
+  <div class="container">
+    <div class="coverage-inner">
+      <div class="reveal-left">
+        <span class="section-label" data-en="Where We Operate" data-es="Dónde Operamos">Where We Operate</span>
+        <h2 class="section-title" data-en="Pereira &<br>Eje Cafetero" data-es="Pereira y<br>Eje Cafetero">Pereira &<br>Eje Cafetero</h2>
+        <p class="section-sub" data-en="Based in Pereira. Available across the entire coffee region of Colombia." data-es="Con base en Pereira. Disponibles en toda la región cafetera de Colombia.">Based in Pereira. Available across the entire coffee region of Colombia.</p>
+        <div class="coverage-locations">
+          <div class="location-item">
+            <span class="location-dot primary"></span>
+            <div>
+              <div class="location-name">Pereira</div>
+              <div class="location-tag" data-en="Main base of operations" data-es="Base principal de operaciones">Main base of operations</div>
+            </div>
+          </div>
+          <div class="location-item">
+            <span class="location-dot"></span>
+            <div>
+              <div class="location-name">Aeropuerto Matecaña</div>
+              <div class="location-tag" data-en="Airport pickups & transfers" data-es="Recogidas y traslados en aeropuerto">Airport pickups & transfers</div>
+            </div>
+          </div>
+          <div class="location-item">
+            <span class="location-dot"></span>
+            <div>
+              <div class="location-name">Salento & Valle del Cocora</div>
+              <div class="location-tag" data-en="Day trips to the coffee region" data-es="Excursiones a la zona cafetera">Day trips to the coffee region</div>
+            </div>
+          </div>
+          <div class="location-item">
+            <span class="location-dot"></span>
+            <div>
+              <div class="location-name">Armenia</div>
+              <div class="location-tag" data-en="Available upon request" data-es="Disponible bajo consulta">Available upon request</div>
+            </div>
+          </div>
+          <div class="location-item">
+            <span class="location-dot"></span>
+            <div>
+              <div class="location-name">Manizales</div>
+              <div class="location-tag" data-en="Available upon request" data-es="Disponible bajo consulta">Available upon request</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-visual reveal-right">
+        <!-- SVG Eje Cafetero illustration -->
+        <svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+          <!-- Background -->
+          <defs>
+            <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#007B7F" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#0D1B2A" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <rect width="400" height="380" fill="url(#mapGlow)"/>
+          
+          <!-- Grid lines -->
+          <g opacity="0.05" stroke="#007B7F" stroke-width="0.5">
+            <line x1="0" y1="95" x2="400" y2="95"/>
+            <line x1="0" y1="190" x2="400" y2="190"/>
+            <line x1="0" y1="285" x2="400" y2="285"/>
+            <line x1="100" y1="0" x2="100" y2="380"/>
+            <line x1="200" y1="0" x2="200" y2="380"/>
+            <line x1="300" y1="0" x2="300" y2="380"/>
+          </g>
+
+          <!-- Colombia shape (simplified stylized) -->
+          <path d="M120,40 Q160,20 220,30 Q280,35 320,70 Q350,100 340,150 Q360,180 340,220 Q320,260 300,280 Q270,310 240,320 Q200,340 170,320 Q140,300 120,270 Q90,240 80,200 Q60,160 80,120 Q95,80 120,40Z"
+                fill="rgba(26,58,92,0.3)" stroke="rgba(0,123,127,0.4)" stroke-width="1.5"/>
+
+          <!-- Region highlight -->
+          <ellipse cx="200" cy="185" rx="60" ry="55" fill="rgba(0,123,127,0.12)" stroke="rgba(0,123,127,0.3)" stroke-width="1" stroke-dasharray="4,3"/>
+
+          <!-- Connection lines -->
+          <line x1="200" y1="195" x2="175" y2="145" stroke="rgba(0,123,127,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="200" y1="195" x2="230" y2="160" stroke="rgba(0,123,127,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="200" y1="195" x2="215" y2="235" stroke="rgba(0,123,127,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="200" y1="195" x2="165" y2="220" stroke="rgba(0,123,127,0.3)" stroke-width="1" stroke-dasharray="3,3"/>
+
+          <!-- Pereira (main - gold) -->
+          <circle cx="200" cy="195" r="10" fill="rgba(252,209,22,0.2)" filter="url(#glow)"/>
+          <circle cx="200" cy="195" r="6" fill="#FCD116"/>
+          <circle cx="200" cy="195" r="3" fill="white"/>
+          <text x="215" y="192" font-size="11" font-weight="700" fill="#FCD116" font-family="sans-serif">Pereira</text>
+          <text x="215" y="205" font-size="9" fill="#4A6070" font-family="sans-serif">Base ★</text>
+
+          <!-- Manizales -->
+          <circle cx="175" cy="145" r="5" fill="rgba(0,163,168,0.3)"/>
+          <circle cx="175" cy="145" r="3" fill="#007B7F"/>
+          <text x="148" y="138" font-size="10" fill="#A0B8D0" font-family="sans-serif">Manizales</text>
+
+          <!-- Armenia -->
+          <circle cx="230" cy="160" r="5" fill="rgba(0,163,168,0.3)"/>
+          <circle cx="230" cy="160" r="3" fill="#007B7F"/>
+          <text x="238" y="157" font-size="10" fill="#A0B8D0" font-family="sans-serif">Armenia</text>
+
+          <!-- Salento -->
+          <circle cx="215" cy="235" r="4" fill="rgba(0,163,168,0.2)"/>
+          <circle cx="215" cy="235" r="2.5" fill="#007B7F" opacity="0.7"/>
+          <text x="222" y="238" font-size="9" fill="#A0B8D0" font-family="sans-serif">Salento</text>
+
+          <!-- Airport -->
+          <circle cx="165" cy="220" r="4" fill="rgba(0,163,168,0.2)"/>
+          <circle cx="165" cy="220" r="2.5" fill="#007B7F" opacity="0.7"/>
+          <text x="100" y="223" font-size="9" fill="#4A6070" font-family="sans-serif">✈ Matecaña</text>
+
+          <!-- Pulse animation on Pereira -->
+          <circle cx="200" cy="195" r="14" fill="none" stroke="#FCD116" stroke-width="1" opacity="0.4">
+            <animate attributeName="r" values="10;20;10" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.4;0;0.4" dur="3s" repeatCount="indefinite"/>
+          </circle>
+
+          <!-- Colombia label -->
+          <text x="200" y="355" text-anchor="middle" font-size="11" fill="#1A3A5C" font-family="sans-serif" letter-spacing="3">COLOMBIA</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner reveal">
+      <span class="section-label" data-en="Ready to Meet Your Mate?" data-es="¿Listo para conocer tu Mate?">Ready to Meet Your Mate?</span>
+      <h2 class="contact-title" data-en="Your Pereira<br>experience starts here." data-es="Tu experiencia<br>en Pereira empieza aquí.">Your Pereira<br>experience starts here.</h2>
+      <p class="contact-sub" data-en="Message us today. We'll match you with the perfect Mate for your trip — and take care of everything else." data-es="Escríbenos hoy. Te emparejamos con el Mate perfecto para tu viaje y nos encargamos de todo lo demás.">Message us today. We'll match you with the perfect Mate for your trip — and take care of everything else.</p>
+      <div class="contact-methods">
+        <a href="https://wa.me/573232347113?text=Hi!%20I%20found%20you%20through%20your%20website%20and%20I%27d%20like%20to%20book%20a%20Local%20Mate%20in%20Pereira.%20My%20travel%20dates%20are..." 
+           class="contact-btn wa-btn" target="_blank">
+          💬 WhatsApp
+        </a>
+        <a href="https://instagram.com/localmate.pereira" class="contact-btn ig-btn" target="_blank">
+          📸 Instagram
+        </a>
+        <a href="mailto:contacto@localmate.com" class="contact-btn em-btn">
+          ✉️ Email
+        </a>
+      </div>
+      <div class="contact-phone">+57 323 234 7113</div>
+      <div class="trust-badges">
+        <span class="trust-badge">✓ <span data-en="Verified Local" data-es="Local Verificado">Verified Local</span></span>
+        <span class="trust-badge">✓ <span data-en="100% Bilingual" data-es="100% Bilingüe">100% Bilingual</span></span>
+        <span class="trust-badge">✓ <span data-en="5★ Service" data-es="Servicio 5★">5★ Service</span></span>
+        <span class="trust-badge">✓ <span data-en="Safety First" data-es="Seguridad Primero">Safety First</span></span>
+        <span class="trust-badge">🇨🇴 Pereira, Colombia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">Local<span class="teal">Mate</span> Pereira</span>
+        <p style="margin-top:12px;" data-en="Your bilingual local friend in Pereira and the Eje Cafetero. Not a tour guide. A companion." data-es="Tu amigo local bilingüe en Pereira y el Eje Cafetero. No un guía. Un acompañante.">Your bilingual local friend in Pereira and the Eje Cafetero. Not a tour guide. A companion.</p>
+      </div>
+      <div class="footer-links">
+        <h5 data-en="Services" data-es="Servicios">Services</h5>
+        <ul>
+          <li><a href="#services" data-en="Business & Meetings" data-es="Negocios y Reuniones">Business & Meetings</a></li>
+          <li><a href="#services" data-en="City Experience" data-es="Experiencia Urbana">City Experience</a></li>
+          <li><a href="#services" data-en="Errands & Formalities" data-es="Trámites y Gestiones">Errands & Formalities</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5 data-en="Info" data-es="Info">Info</h5>
+        <ul>
+          <li><a href="#how" data-en="How It Works" data-es="Cómo Funciona">How It Works</a></li>
+          <li><a href="#pricing" data-en="Pricing" data-es="Precios">Pricing</a></li>
+          <li><a href="#reviews" data-en="Reviews" data-es="Reseñas">Reviews</a></li>
+          <li><a href="#coverage" data-en="Coverage Area" data-es="Área de Cobertura">Coverage Area</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5 data-en="Contact" data-es="Contacto">Contact</h5>
+        <ul>
+          <li><a href="https://wa.me/573232347113" target="_blank">WhatsApp: +57 323 234 7113</a></li>
+          <li><a href="https://instagram.com/localmate.pereira" target="_blank">@localmate.pereira</a></li>
+          <li><a href="mailto:contacto@localmate.com">contacto@localmate.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 LOCAL MATE PEREIRA · Pereira, Risaralda, Colombia</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/573232347113" target="_blank" class="social-icon">💬</a>
+        <a href="https://instagram.com/localmate.pereira" target="_blank" class="social-icon">📸</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/573232347113?text=Hi!%20I%27d%20like%20to%20book%20a%20Local%20Mate%20in%20Pereira." 
+   class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+// ── Language Toggle ──────────────────────────────────────────────
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const text = el.getAttribute('data-' + lang);
+    if (text) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+        el.placeholder = text;
+      } else {
+        el.innerHTML = text;
+      }
+    }
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.documentElement.lang = lang;
+}
+
+// ── Navbar scroll ────────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Mobile menu ──────────────────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.body.style.overflow = 
+    document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+}
+
+// ── Scroll Reveal ────────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  observer.observe(el);
+});
+
+// ── Particles ────────────────────────────────────────────────────
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      bottom:-20px;
+      animation-duration:${Math.random()*20+15}s;
+      animation-delay:-${Math.random()*20}s;
+      opacity:${Math.random()*0.12+0.04};
+    `;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ── Smooth anchor scroll ─────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ── Stagger reveal delays ────────────────────────────────────────
+document.querySelectorAll('.problem-grid .reveal, .services-grid .reveal, .pricing-grid .reveal, .reviews-grid .reveal').forEach((el, i) => {
+  if (!el.style.transitionDelay) {
+    el.style.transitionDelay = `${i * 0.12}s`;
+  }
+});
+</script>
+</body>
+</html>
